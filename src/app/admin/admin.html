@@ -1,0 +1,42 @@
+<h2>{{ isEdit ? 'Update Admin' : 'Add Admin' }}</h2>
+
+<form (ngSubmit)="saveAdmin()">
+  <input type="text" [(ngModel)]="admin.name" name="name" placeholder="Name" required>
+  <input type="email" [(ngModel)]="admin.email" name="email" placeholder="Email" required>
+  <input type="text" [(ngModel)]="admin.phone" name="phone" placeholder="Phone" required>
+  <input type="text" [(ngModel)]="admin.role" name="role" placeholder="Role" required>
+
+  <button type="submit">
+    {{ isEdit ? 'Update' : 'Add' }}
+  </button>
+
+  <button type="button" (click)="resetForm()">Clear</button>
+</form>
+
+<hr>
+
+<h2>Admin List</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Role</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let admin of admins">
+    <td>{{admin.id}}</td>
+    <td>{{admin.name}}</td>
+    <td>{{admin.email}}</td>
+    <td>{{admin.phone}}</td>
+    <td>{{admin.role}}</td>
+    <td>{{ admin | json }}</td>
+    <td>
+      <button (click)="editAdmin(admin)">Edit</button>
+      <button (click)="deleteAdmin(admin.adminId)">Delete</button>
+    </td>
+  </tr>
+</table>
